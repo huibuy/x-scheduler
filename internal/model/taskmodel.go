@@ -1,0 +1,24 @@
+package model
+
+import "go-kit/core/stores/sqlx"
+
+var _ TaskModel = (*customTaskModel)(nil)
+
+type (
+	// TaskModel is an interface to be customized, add more methods here,
+	// and implement the added methods in customTaskModel.
+	TaskModel interface {
+		taskModel
+	}
+
+	customTaskModel struct {
+		*defaultTaskModel
+	}
+)
+
+// NewTaskModel returns a model for the database table.
+func NewTaskModel(conn sqlx.SqlConn) TaskModel {
+	return &customTaskModel{
+		defaultTaskModel: newTaskModel(conn),
+	}
+}

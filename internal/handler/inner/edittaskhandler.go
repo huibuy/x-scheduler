@@ -1,0 +1,24 @@
+package inner
+
+import (
+	"net/http"
+
+	"go-kit/rest/httpx"
+	"x-scheduler/internal/logic/inner"
+	"x-scheduler/internal/svc"
+	"x-scheduler/internal/types"
+)
+
+func EditTaskHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		var req types.EditTaskRequest
+		if err := httpx.Parse(r, &req); err != nil {
+			httpx.Error(w, err)
+			return
+		}
+
+		l := inner.NewEditTaskLogic(r.Context(), svcCtx)
+		resp, err := l.EditTask(&req)
+		httpx.Response(w, resp, err)
+	}
+}

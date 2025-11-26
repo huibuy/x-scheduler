@@ -1,0 +1,491 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "任务调度服务",
+    "description": "用户定时任务、一次性任务的调度",
+    "version": "1.0"
+  },
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/task/cancel": {
+      "post": {
+        "summary": "取消任务",
+        "operationId": "CancelTaskHandler",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CancelTaskResponseData"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " summary: \"取消任务\", post /task/cancel (CancelTaskRequest) returns (CancelTaskResponse)",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CancelTaskRequest"
+            }
+          }
+        ],
+        "tags": [
+          "inner"
+        ]
+      }
+    },
+    "/task/create": {
+      "post": {
+        "summary": "创建任务",
+        "operationId": "CreateTaskHandler",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/CreateTaskResponseData"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " summary: \"创建任务\", post /task/create (CreateTaskRequest) returns (CreateTaskResponse)",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CreateTaskRequest"
+            }
+          }
+        ],
+        "tags": [
+          "inner"
+        ]
+      }
+    },
+    "/task/delete": {
+      "post": {
+        "summary": "删除任务",
+        "operationId": "DeleteTaskHandler",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/DeleteTaskResponseData"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " summary: \"删除任务\", post /task/delete (DeleteTaskRequest) returns (DeleteTaskResponse)",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DeleteTaskRequest"
+            }
+          }
+        ],
+        "tags": [
+          "inner"
+        ]
+      }
+    },
+    "/task/edit": {
+      "post": {
+        "summary": "编辑任务",
+        "operationId": "EditTaskHandler",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/EditTaskResponseData"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " summary: \"编辑任务\", post /task/edit (EditTaskRequest) returns (EditTaskResponse)",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/EditTaskRequest"
+            }
+          }
+        ],
+        "tags": [
+          "inner"
+        ]
+      }
+    },
+    "/task/pause": {
+      "post": {
+        "summary": "暂停任务",
+        "operationId": "PauseTaskHandler",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/PauseTaskResponseData"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " summary: \"暂停任务\", post /task/pause (PauseTaskRequest) returns (PauseTaskResponse)",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PauseTaskRequest"
+            }
+          }
+        ],
+        "tags": [
+          "inner"
+        ]
+      }
+    },
+    "/task/recover": {
+      "post": {
+        "summary": "恢复任务",
+        "operationId": "RecoverTaskHandler",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/RecoverTaskResponseData"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "description": " summary: \"恢复任务\", post /task/recover (RecoverTaskRequest) returns (RecoverTaskResponse)",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RecoverTaskRequest"
+            }
+          }
+        ],
+        "tags": [
+          "inner"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "CancelTaskRequest": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "CancelTaskRequest",
+      "required": [
+        "taskId"
+      ]
+    },
+    "CancelTaskResponse": {
+      "type": "object",
+      "title": "CancelTaskResponse"
+    },
+    "CancelTaskResponseData": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/CancelTaskResponse"
+        }
+      }
+    },
+    "CreateTaskRequest": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": " 任务名"
+        },
+        "type": {
+          "type": "string",
+          "description": " 任务类型 cron-周期任务 once-一次性任务"
+        },
+        "expr": {
+          "type": "string",
+          "description": " cron表达式"
+        },
+        "triggerTime": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 触发时间，到秒时间戳"
+        },
+        "callbackUrl": {
+          "type": "string",
+          "description": " 回调地址"
+        },
+        "callbackMethod": {
+          "type": "string",
+          "description": " 回调http方法 POST/GET 目前我们的服务应该只支持POST"
+        },
+        "level": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 任务等级 1-高 2-中 3-低 等级越高能得到更多的调度机会"
+        },
+        "priority": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 优先级 默认1 数字越大优先级越高"
+        },
+        "triggerType": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 触发类型 默认2 1-只能触发一次 2-允许触发多次，第一次失败会在失败后第1分钟 50分钟 和10分钟触发3次"
+        },
+        "msg": {
+          "type": "string",
+          "description": " 业务自定义参数，会放在data里"
+        }
+      },
+      "title": "CreateTaskRequest",
+      "required": [
+        "name",
+        "type",
+        "triggerTime",
+        "callbackUrl"
+      ]
+    },
+    "CreateTaskResponse": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "CreateTaskResponse",
+      "required": [
+        "taskId"
+      ]
+    },
+    "CreateTaskResponseData": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/CreateTaskResponse"
+        }
+      }
+    },
+    "DeleteTaskRequest": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "DeleteTaskRequest",
+      "required": [
+        "taskId"
+      ]
+    },
+    "DeleteTaskResponse": {
+      "type": "object",
+      "title": "DeleteTaskResponse"
+    },
+    "DeleteTaskResponseData": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/DeleteTaskResponse"
+        }
+      }
+    },
+    "EditTaskRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64",
+          "description": " 任务id"
+        },
+        "name": {
+          "type": "string",
+          "description": " 任务名"
+        },
+        "type": {
+          "type": "string",
+          "description": " 任务类型 cron-周期任务 once-一次性任务"
+        },
+        "expr": {
+          "type": "string",
+          "description": " cron表达式"
+        },
+        "triggerTime": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 触发时间，到秒时间戳"
+        },
+        "callbackUrl": {
+          "type": "string",
+          "description": " 回调地址"
+        },
+        "callbackMethod": {
+          "type": "string",
+          "description": " 回调http方法 POST/GET 目前我们的服务应该只支持POST"
+        },
+        "level": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 任务等级 1-高 2-中 3-低 等级越高能得到更多的调度机会"
+        },
+        "priority": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 优先级 默认1 数字越大优先级越高"
+        },
+        "triggerType": {
+          "type": "integer",
+          "format": "int32",
+          "description": " 触发类型 默认2 1-只能触发一次 2-允许触发多次，第一次失败会在失败后第1分钟 50分钟 和10分钟触发3次"
+        },
+        "msg": {
+          "type": "string",
+          "description": " 业务自定义参数，会放在data里"
+        }
+      },
+      "title": "EditTaskRequest",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "triggerTime",
+        "callbackUrl"
+      ]
+    },
+    "EditTaskResponse": {
+      "type": "object",
+      "title": "EditTaskResponse"
+    },
+    "EditTaskResponseData": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/EditTaskResponse"
+        }
+      }
+    },
+    "PauseTaskRequest": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "PauseTaskRequest",
+      "required": [
+        "taskId"
+      ]
+    },
+    "PauseTaskResponse": {
+      "type": "object",
+      "title": "PauseTaskResponse"
+    },
+    "PauseTaskResponseData": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/PauseTaskResponse"
+        }
+      }
+    },
+    "RecoverTaskRequest": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "title": "RecoverTaskRequest",
+      "required": [
+        "taskId"
+      ]
+    },
+    "RecoverTaskResponse": {
+      "type": "object",
+      "title": "RecoverTaskResponse"
+    },
+    "RecoverTaskResponseData": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "msg": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/RecoverTaskResponse"
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "apiKey": {
+      "type": "apiKey",
+      "description": "Enter JWT Bearer token **_only_**",
+      "name": "Authorization",
+      "in": "header"
+    }
+  }
+}

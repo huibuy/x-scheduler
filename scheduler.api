@@ -1,0 +1,140 @@
+info (
+	title: "任务调度服务"
+	desc: "用户定时任务、一次性任务的调度"
+	version: "1.0"
+	author: "刘发军"
+	email: "support@hubbuy.com"
+)
+
+// inner
+type (
+	// summary: "创建任务"
+	// post /task/create (CreateTaskRequest) returns (CreateTaskResponse)
+	CreateTaskRequest {
+		Name           string `json:"name"`                    // 任务名
+		Type           string `json:"type"`                    // 任务类型 cron-周期任务 once-一次性任务
+		Expr           string `json:"expr,optional"`           // cron表达式
+		TriggerTime    int    `json:"triggerTime"`             // 触发时间，到秒时间戳
+		CallbackUrl    string `json:"callbackUrl"`             // 回调地址
+		CallbackMethod string `json:"callbackMethod,optional"` // 回调http方法 POST/GET 目前我们的服务应该只支持POST
+		Level          int    `json:"level,optional"`          // 任务等级 1-高 2-中 3-低 等级越高能得到更多的调度机会
+		Priority       int    `json:"priority,optional"`       // 优先级 默认1 数字越大优先级越高
+		TriggerType    int    `json:"triggerType,optional"`    // 触发类型 默认2 1-只能触发一次 2-允许触发多次，第一次失败会在失败后第1分钟 50分钟 和10分钟触发3次
+		Msg            string `json:"msg,optional"`            // 业务自定义参数，会放在data里
+	}
+	CreateTaskResponse {
+		TaskId int `json:"taskId"`
+	}
+
+	// summary: "编辑任务"
+	// post /task/edit (EditTaskRequest) returns (EditTaskResponse)
+	EditTaskRequest {
+		Id             uint64 `json:"id"`                      // 任务id
+		Name           string `json:"name"`                    // 任务名
+		Type           string `json:"type"`                    // 任务类型 cron-周期任务 once-一次性任务
+		Expr           string `json:"expr,optional"`           // cron表达式
+		TriggerTime    int    `json:"triggerTime"`             // 触发时间，到秒时间戳
+		CallbackUrl    string `json:"callbackUrl"`             // 回调地址
+		CallbackMethod string `json:"callbackMethod,optional"` // 回调http方法 POST/GET 目前我们的服务应该只支持POST
+		Level          int    `json:"level,optional"`          // 任务等级 1-高 2-中 3-低 等级越高能得到更多的调度机会
+		Priority       int    `json:"priority,optional"`       // 优先级 默认1 数字越大优先级越高
+		TriggerType    int    `json:"triggerType,optional"`    // 触发类型 默认2 1-只能触发一次 2-允许触发多次，第一次失败会在失败后第1分钟 50分钟 和10分钟触发3次
+		Msg            string `json:"msg,optional"`            // 业务自定义参数，会放在data里
+	}
+	EditTaskResponse {
+	}
+
+	// summary: "暂停任务"
+	// post /task/pause (PauseTaskRequest) returns (PauseTaskResponse)
+	PauseTaskRequest {
+		TaskId int `json:"taskId"`
+	}
+	PauseTaskResponse {
+	}
+
+	// summary: "取消任务"
+	// post /task/cancel (CancelTaskRequest) returns (CancelTaskResponse)
+	CancelTaskRequest {
+		TaskId int `json:"taskId"`
+	}
+	CancelTaskResponse {
+	}
+
+	// summary: "删除任务"
+	// post /task/delete (DeleteTaskRequest) returns (DeleteTaskResponse)
+	DeleteTaskRequest {
+		TaskId int `json:"taskId"`
+	}
+	DeleteTaskResponse {
+	}
+
+	// summary: "恢复任务"
+	// post /task/recover (RecoverTaskRequest) returns (RecoverTaskResponse)
+	RecoverTaskRequest {
+		TaskId int `json:"taskId"`
+	}
+	RecoverTaskResponse {
+	}
+
+	// summary: "测试任务"
+	// post /task/test (TestTaskRequest) returns (TestTaskResponse)
+	TestTaskRequest {
+		TaskId int `json:"taskId"`
+	}
+	TestTaskResponse {
+	}
+)
+
+@server (
+	group: inner
+)
+service xscheduler {
+	@doc(
+		summary: "创建任务"
+		desc: "创建一个调度任务"
+	)
+	@handler CreateTaskHandler
+	post /task/create (CreateTaskRequest) returns (CreateTaskResponse)
+	
+	@doc(
+		summary: "编辑任务"
+		desc: "编辑任务"
+	)
+	@handler EditTaskHandler
+	post /task/edit (EditTaskRequest) returns (EditTaskResponse)
+	
+	@doc(
+		summary: "暂停任务"
+		desc: "暂停调度任务"
+	)
+	@handler PauseTaskHandler
+	post /task/pause (PauseTaskRequest) returns (PauseTaskResponse)
+	
+	@doc(
+		summary: "取消任务"
+		desc: "取消调度任务"
+	)
+	@handler CancelTaskHandler
+	post /task/cancel (CancelTaskRequest) returns (CancelTaskResponse)
+	
+	@doc(
+		summary: "删除任务"
+		desc: "删除调度任务"
+	)
+	@handler DeleteTaskHandler
+	post /task/delete (DeleteTaskRequest) returns (DeleteTaskResponse)
+	
+	@doc(
+		summary: "恢复任务"
+		desc: "删除调度任务"
+	)
+	@handler RecoverTaskHandler
+	post /task/recover (RecoverTaskRequest) returns (RecoverTaskResponse)
+	
+	@doc(
+		summary: "测试任务"
+		desc: "测试任务"
+	)
+	@handler TestTaskHandler
+	post /task/test (TestTaskRequest) returns (TestTaskResponse)
+}

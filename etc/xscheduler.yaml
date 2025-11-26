@@ -1,0 +1,15 @@
+Name: xscheduler
+Host: 0.0.0.0
+Port: 8080
+Timeout: 60000000
+
+MySQLSourceW: dev:123456@tcp(127.0.0.1:3306)/scheduler?charset=utf8mb4&parseTime=true
+MySQLSourceR: dev:123456@tcp(127.0.0.1:3306)/scheduler?charset=utf8mb4&parseTime=true
+
+Redis:
+  Host: 127.0.0.1:6379
+  Pass: ""
+
+Telemetry:
+  ProjectId: hubbuy-2025
+  GoogleCloudTrace: false
