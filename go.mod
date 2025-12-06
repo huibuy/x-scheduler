@@ -3,7 +3,7 @@ module x-scheduler
 go 1.24.4
 
 require (
-	github.com/bestsolana/go-kit v0.0.5
+	github.com/bestsolana/go-kit v0.0.4
 	github.com/gorhill/cronexpr v0.0.0-20180427100037-88b0669f7d75
 )
 
