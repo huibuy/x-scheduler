@@ -1,7 +1,7 @@
 FROM alpine:latest  
 
 WORKDIR /app
-COPY xscheduler ./
-COPY etc ./etc
+COPY ./xscheduler /app/
+COPY etc /app/etc
 
-CMD ["./xscheduler"]
+CMD ["/app/xscheduler"]
