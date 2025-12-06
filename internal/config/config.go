@@ -1,8 +1,8 @@
 package config
 
 import (
-	"go-kit/core/stores/redis"
-	"go-kit/rest"
+	"github.com/bestsolana/go-kit/core/stores/redis"
+	"github.com/bestsolana/go-kit/rest"
 )
 
 type Config struct {

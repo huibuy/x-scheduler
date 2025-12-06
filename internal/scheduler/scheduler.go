@@ -11,8 +11,8 @@ import (
 	"x-scheduler/internal/svc"
 	"x-scheduler/internal/types"
 
-	"go-kit/core/logx"
-	"go-kit/core/threading"
+	"github.com/bestsolana/go-kit/core/logx"
+	"github.com/bestsolana/go-kit/core/threading"
 )
 
 type IScheduler interface {

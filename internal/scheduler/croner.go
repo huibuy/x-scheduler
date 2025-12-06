@@ -11,9 +11,9 @@ import (
 	"x-scheduler/internal/types"
 
 	"github.com/gorhill/cronexpr"
-	"go-kit/core/logx"
-	"go-kit/core/stores/redis"
-	"go-kit/rest/httpc"
+	"github.com/bestsolana/go-kit/core/logx"
+	"github.com/bestsolana/go-kit/core/stores/redis"
+	"github.com/bestsolana/go-kit/rest/httpc"
 )
 
 type Croner interface {

@@ -1,28 +1,27 @@
-# Access the id_github file from Secret Manager, and setup SSH
 steps:
+  # Step 1: 配置 SSH，并确保 git 能访问私仓库
   - name: 'gcr.io/cloud-builders/git'
-    secretEnv: ['SSH_KEY']
     entrypoint: 'bash'
     args:
-      - "-c"
+      - -c
       - |
-        echo "$$SSH_KEY" >> /root/.ssh/id_rsa
-        chmod 400 /root/.ssh/id_rsa
-        ssh-keyscan github.com > /root/.ssh/known_hosts
+        mkdir -p /root/.ssh
+        echo "$_SSH_KEY" > /root/.ssh/id_rsa
+        chmod 600 /root/.ssh/id_rsa
+        git config --global url."ssh://git@github.com/".insteadOf "https://github.com/"
     volumes:
-      - name: "ssh"
+      - name: ssh
         path: /root/.ssh
 
-  - name: golang:1.18
+
+  - name: golang:1.24.4
     entrypoint: bash
     args:
       - "-c"
       - |
-        git config --global url."support@hubbuy.com:hubbuy/".insteadOf "https://github.com/hubbuy/"
-        chmod 0600 /root/.ssh/id_rsa
-        go env -w GOPRIVATE=github.com/hubbuy
-        go mod vendor
-        ls -al ./vendor
+        go env -w GOPRIVATE=github.com/bestsolana
+        go mod download
+        GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o xscheduler .
     volumes:
       - name: "ssh"
         path: /root/.ssh

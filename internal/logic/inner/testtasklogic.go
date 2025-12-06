@@ -4,14 +4,14 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"go-kit/rest/httpc"
+	"github.com/bestsolana/go-kit/rest/httpc"
 	"time"
 	"x-scheduler/internal/model"
 
 	"x-scheduler/internal/svc"
 	"x-scheduler/internal/types"
 
-	"go-kit/core/logx"
+	"github.com/bestsolana/go-kit/core/logx"
 )
 
 type TestTaskLogic struct {

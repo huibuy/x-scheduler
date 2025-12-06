@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"go-kit/core/stores/builder"
-	"go-kit/core/stores/sqlc"
-	"go-kit/core/stores/sqlx"
-	"go-kit/core/stringx"
+	"github.com/bestsolana/go-kit/core/stores/builder"
+	"github.com/bestsolana/go-kit/core/stores/sqlc"
+	"github.com/bestsolana/go-kit/core/stores/sqlx"
+	"github.com/bestsolana/go-kit/core/stringx"
 )
 
 var (

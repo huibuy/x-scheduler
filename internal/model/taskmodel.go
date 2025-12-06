@@ -1,6 +1,6 @@
 package model
 
-import "go-kit/core/stores/sqlx"
+import "github.com/bestsolana/go-kit/core/stores/sqlx"
 
 var _ TaskModel = (*customTaskModel)(nil)
 

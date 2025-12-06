@@ -10,9 +10,9 @@ import (
 	"x-scheduler/internal/svc"
 	"x-scheduler/internal/types"
 
-	"go-kit/core/logx"
-	"go-kit/core/stores/redis"
-	"go-kit/rest/httpc"
+	"github.com/bestsolana/go-kit/core/logx"
+	"github.com/bestsolana/go-kit/core/stores/redis"
+	"github.com/bestsolana/go-kit/rest/httpc"
 )
 
 type Tasker interface {

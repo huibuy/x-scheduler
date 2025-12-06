@@ -2,12 +2,12 @@
 
 ## 项目概述
 
-**x-scheduler** 是一个企业级任务调度服务，基于Go语言和go-kit框架开发。提供用户定时任务和一次性任务的调度功能，支持通过HTTP回调的方式触发业务服务，实现分布式任务调度。
+**x-scheduler** 是一个企业级任务调度服务，基于Go语言和github.com/bestsolana/go-kit框架开发。提供用户定时任务和一次性任务的调度功能，支持通过HTTP回调的方式触发业务服务，实现分布式任务调度。
 
 ## 项目定位
 
 - **项目类型**: 任务调度服务（分布式调度器）
-- **技术栈**: Go + go-kit框架
+- **技术栈**: Go + github.com/bestsolana/go-kit框架
 - **主要用途**: 定时任务调度、一次性任务调度
 - **业务领域**: 任务调度、定时任务管理、分布式调度
 
@@ -15,13 +15,13 @@
 
 ### 核心技术
 - **语言**: Go 1.18+
-- **Web框架**: go-kit（企业定制版go-zero）
+- **Web框架**: github.com/bestsolana/go-kit（企业定制版go-zero）
 - **数据库**: MySQL
 - **Cron解析**: github.com/gorhill/cronexpr
 - **配置中心**: Cloud Run配置服务
 
 ### 主要依赖
-- `go-kit`: 企业定制版go-zero框架
+- `github.com/bestsolana/go-kit`: 企业定制版go-zero框架
 - `github.com/gorhill/cronexpr`: Cron表达式解析库
 
 ## 项目结构
@@ -358,7 +358,7 @@ POST /task/create
 
 ## 相关项目
 
-- **go-kit**: 底层框架
+- **github.com/bestsolana/go-kit**: 底层框架
 - **xconf**: 配置中心（可能使用）
 - **所有业务服务**: 作为任务回调目标
 

@@ -1,8 +1,8 @@
 package svc
 
 import (
-	"go-kit/core/stores/redis"
-	"go-kit/core/stores/sqlx"
+	"github.com/bestsolana/go-kit/core/stores/redis"
+	"github.com/bestsolana/go-kit/core/stores/sqlx"
 	"x-scheduler/internal/config"
 	"x-scheduler/internal/model"
 )

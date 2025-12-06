@@ -7,7 +7,7 @@ import (
 	inner "x-scheduler/internal/handler/inner"
 	"x-scheduler/internal/svc"
 
-	"go-kit/rest"
+	"github.com/bestsolana/go-kit/rest"
 )
 
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {

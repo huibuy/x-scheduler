@@ -10,7 +10,7 @@ import (
 	"x-scheduler/internal/tools"
 	"x-scheduler/internal/types"
 
-	"go-kit/core/logx"
+	"github.com/bestsolana/go-kit/core/logx"
 )
 
 type EditTaskLogic struct {

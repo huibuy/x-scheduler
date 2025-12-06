@@ -10,8 +10,8 @@ import (
 	"x-scheduler/internal/scheduler"
 	"x-scheduler/internal/svc"
 
-	"go-kit/core/conf"
-	"go-kit/rest"
+	"github.com/bestsolana/go-kit/core/conf"
+	"github.com/bestsolana/go-kit/rest"
 )
 
 var configFile = flag.String("f", "etc/xscheduler.yaml", "the config file")

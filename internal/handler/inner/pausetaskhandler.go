@@ -3,7 +3,7 @@ package inner
 import (
 	"net/http"
 
-	"go-kit/rest/httpx"
+	"github.com/bestsolana/go-kit/rest/httpx"
 	"x-scheduler/internal/logic/inner"
 	"x-scheduler/internal/svc"
 	"x-scheduler/internal/types"
