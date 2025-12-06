@@ -19,7 +19,7 @@ steps:
       - |
         go env -w GOPRIVATE=github.com/bestsolana
         #go mod download
-        GOOS=linux GOARCH=amd64 go build -mod=vendor -ldflags="-s -w" -o xscheduler .
+        CGO_ENABLED=0 GOOS=linux GOARCH=amd64  go build -mod=vendor -ldflags="-s -w" -o xscheduler .
     volumes:
       - name: "ssh"
         path: /root/.ssh
