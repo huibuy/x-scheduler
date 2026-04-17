@@ -111,11 +111,14 @@ func LoadFromConfigService(clusterName string, serviceName string, v interface{}
 	}
 
 	url := fmt.Sprintf("http://dev.internal.xconf/config/%s/dev/%s", clusterName, serviceName)
-	if env == "production" {
-		url = fmt.Sprintf("https://xconf-727446398583.southamerica-east1.run.app/config/%s/production/%s", clusterName, serviceName)
-	}
-	if projectId == "gexhub" {
+
+	// hubbuytest 项目不管 env 是什么都使用测试环境 XConf
+	if projectId == "hubbuytest" {
+		url = fmt.Sprintf("https://xconf-796226073213.us-central1.run.app/config/%s/%s/%s", clusterName, env, serviceName)
+	} else if projectId == "gexhub" {
 		url = fmt.Sprintf("https://xconf-223026273590.northamerica-northeast1.run.app/config/%s/%s/%s", clusterName, env, serviceName)
+	} else if env == "production" {
+		url = fmt.Sprintf("https://xconf-727446398583.us-central1.run.app/config/%s/production/%s", clusterName, serviceName)
 	}
 
 	ret, err := httpc.Do(context.Background(), http.MethodGet, url, nil)

@@ -212,11 +212,14 @@ func (r *remoteConfig) loadFromRemote(c interface{}) error {
 	for _, v := range r.c {
 		url := fmt.Sprintf("https://dev-xconf-m4kxkytjyq-nn.a.run.app/config/%s/dev/%s", v.clusterName, v.serviceName)
 		//url := fmt.Sprintf("http://dev.xconf.newb.bio:8000/config/%s/dev/%s", clusterName, serviceName)
-		if r.env == "production" {
-			url = fmt.Sprintf("https://xconf-727446398583.southamerica-east1.run.app/config/%s/production/%s", v.clusterName, v.serviceName)
-		}
-		if r.projectId == "gexhub" {
+
+		// hubbuytest 项目不管 env 是什么都使用测试环境 XConf
+		if r.projectId == "hubbuytest" {
+			url = fmt.Sprintf("https://xconf-796226073213.us-central1.run.app/config/%s/%s/%s", v.clusterName, r.env, v.serviceName)
+		} else if r.projectId == "gexhub" {
 			url = fmt.Sprintf("https://xconf-223026273590.northamerica-northeast1.run.app/config/%s/%s/%s", v.clusterName, r.env, v.serviceName)
+		} else if r.env == "production" {
+			url = fmt.Sprintf("https://xconf-727446398583.us-central1.run.app/config/%s/production/%s", v.clusterName, v.serviceName)
 		}
 
 		ret, err := httpc.Do(context.Background(), http.MethodGet, url, nil)
